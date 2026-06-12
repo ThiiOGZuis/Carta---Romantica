@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Carta Romântica</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather&display=swap" rel="stylesheet">
+  <style>
+    /* Fundo animado com corações reais subindo */
+    body {
+      background: radial-gradient(circle at center, #ffe6e6, #ffb3b3);
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      font-family: 'Merriweather', serif;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+    }
+
+    .heart {
+      position: absolute;
+      bottom: 0;
+      width: 20px;
+      height: 20px;
+      background-color: red;
+      transform: rotate(-45deg);
+      animation: float 10s linear infinite;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background-color: red;
+      border-radius: 50%;
+    }
+
+    .heart::before {
+      top: -10px;
+      left: 0;
+    }
+
+    .heart::after {
+      left: 10px;
+      top: 0;
+    }
+
+    /* Envelope e carta */
+    .envelope {
+      position: relative;
+      width: 400px;
+      height: 250px;
+      background: #b23a48;
+      border-radius: 5px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      overflow: hidden;
+      z-index: 3;
+    }
+
+    .flap {
+      position: absolute;
+      top: 0; left: 0;
+      width: 0; height: 0;
+      border-left: 200px solid transparent;
+      border-right: 200px solid transparent;
+      border-bottom: 125px solid pink;
+      transform: rotate(180deg);
+      transform-origin: center;
+      transition: transform 0.5s ease, opacity 0.5s ease;
+      z-index: 2;
+    }
+
+    .flap.hidden { opacity: 0; pointer-events: none; }
+
+    .seal {
+      position: absolute;
+      top: 90px; left: 50%;
+      transform: translateX(-50%);
+      font-size: 32px;
+      color: red;
+      background: radial-gradient(circle at 30% 30%, #ffcccc, #ff0000);
+      border: 4px solid gold;
+      border-radius: 50%;
+      padding: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4), inset 0 2px 6px rgba(255,255,255,0.6);
+      cursor: pointer;
+      z-index: 3;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .seal.hidden { opacity: 0; transform: scale(0.5); pointer-events: none; }
+
+    .letter {
+      position: absolute;
+      bottom: -100%; left: 0;
+      width: 100%; height: 100%;
+      background: #fff;
+      padding: 20px;
+      box-sizing: border-box;
+      transition: bottom 0.5s ease, width 0.5s ease, height 0.5s ease;
+      overflow-y: auto;
+      z-index: 3;
+      cursor: pointer;
+    }
+
+    .letter.expanded {
+      max-width: 100vw;
+      max-height: 90vh;
+      position: fixed;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      background: rgba(0,0,0,0.5);
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.5s ease;
+      z-index: 2;
+    }
+
+    .overlay.active { opacity: 1; pointer-events: auto; }
+
+    .letter h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 32px; text-align: center; color: #b23a48;
+    }
+
+    .letter h2 {
+      text-align: center; margin-bottom: 20px; font-size: 16px; color: #333;
+    }
+
+    .letter p {
+      font-size: 16px; line-height: 1.6; color: #333;
+    }
+
+    .letter .assinatura {
+      margin-top: 20px; text-align: right; font-style: italic; color: #b23a48;
+    }
+
+    @media screen and (max-width: 600px) {
+      .letter.expanded { max-width: 100vw; max-height: 85vh; padding: 15px; }
+      .letter h1 { font-size: 24px; }
+      .letter h2, .letter p { font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Fundo animado com corações -->
+  <div class="heart" style="left:10%; animation-delay:0s;"></div>
+  <div class="heart" style="left:30%; animation-delay:2s;"></div>
+  <div class="heart" style="left:50%; animation-delay:4s;"></div>
+  <div class="heart" style="left:70%; animation-delay:6s;"></div>
+  <div class="heart" style="left:90%; animation-delay:8s;"></div>
+
+  <!-- Música romântica -->
+  <audio id="bg-music" loop>
+    <source src="paulyudin-romantic-romantic-music-493488.mp3" type="audio/mpeg">
+    Seu navegador não suporta áudio.
+  </audio>
+
+  <!-- Envelope e carta -->
+  <div class="envelope">
+    <div class="flap"></div>
+    <div class="seal">❤️</div>
+    <div class="letter">
+      <h1>❤️ Feliz Dia dos Namorados ❤️</h1>
+      <h2>De: Luiz Fernando de Jesus<br>Para: Amanda Fiusa de Jesus</h2>
+      <p>Meu amor,<br><br>Hoje é Dia dos Namorados, mas para mim é também um lembrete de tudo que já vivemos nesses três anos de casamento...</p>
+      <p>Eu olho para trás e vejo como crescemos juntos...</p>
+      <p>Nos altos e baixos, nosso amor se manteve firme...</p>
+      <p>E quero te dizer algo de coração: desejo me tornar um marido cada vez melhor para você...</p>
+      <p>Obrigado por ser quem você é e por caminhar comigo nessa jornada.</p>
+      <p class="assinatura">Com todo meu amor,<br>Luiz Fernando</p>
+      <button onclick="toggleMusic()">🎵 Play/Pause Música</button>
+    </div>
+  </div>
+
+  <div class="overlay"></div>
+
+  <script>
+    const flap = document.querySelector('.flap');
+    const letter = document.querySelector('.letter');
+    const overlay = document.querySelector('.overlay');
+    const seal = document.querySelector('.seal');
+    const music = document.getElementById('bg-music');
+    let opened = false;
+
+    function toggleLetter() {
+      if (!opened) {
+        seal.classList.add('hidden');
+        flap.classList.add('hidden');
+        letter.style.bottom = '0';
+        setTimeout(() => {
+          letter.classList.add('expanded');
+          overlay.classList.add('active');
+          try {
+            music.play();
+          } catch (e) {
+            console.log("Erro ao tocar música:", e);
+          }
+        }, 500);
+        opened = true;
+      } else {
+        flap.classList.remove('hidden');
+        flap.style.transform = 'rotate(180deg)';
+        letter.classList.remove('expanded');
+        letter.style.bottom = '-100%';
+        overlay.classList.remove('active');
+        seal.classList.remove('hidden');
+        try {
+          music.pause();
+        } catch (e) {
+          console.log("Erro ao pausar música:", e);
+        }
+        opened = false;
+      }
+    }
+
+    seal.addEventListener('click', toggleLetter);
+    letter.addEventListener('click', toggleLetter);
+    overlay.addEventListener('click', toggleLetter);
+
+    function toggleMusic() {
+      try {
+        if (music.paused) {
+          music.play();
+        } else {
+          music.pause();
